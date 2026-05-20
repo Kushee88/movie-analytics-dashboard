@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Explorer Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="dashboard">
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">CSE 478 Final Interactive Visualization</p>
+        <h1>Movie Explorer Dashboard</h1>
+        <p class="intro">
+          Explore movie ratings, audience engagement, genres, and release-year patterns through an interactive D3
+          dashboard.
+          Use the filters to quickly compare different movie groups and discover which categories perform best.
+        </p>
+      </div>
+    </section>
+
+    <section class="controls-card">
+      <div class="control-group search-box">
+        <label for="searchInput">Search Movie</label>
+        <input type="text" id="searchInput" placeholder="Type a movie name...">
+      </div>
+
+      <div class="control-group">
+        <label for="yearFilter">Year</label>
+        <select id="yearFilter">
+          <option value="All">All Years</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="genreFilter">Genre</label>
+        <select id="genreFilter">
+          <option value="All">All Genres</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="certificateFilter">Rating Category</label>
+        <select id="certificateFilter">
+          <option value="All">All Categories</option>
+        </select>
+      </div>
+
+      <button id="resetButton">Reset Filters</button>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <p>Total Movies</p>
+        <h2 id="totalMovies">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Average Rating</p>
+        <h2 id="avgRating">0.0</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Total Raters</p>
+        <h2 id="totalRaters">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Top Genre</p>
+        <h2 id="topGenre">-</h2>
+      </div>
+    </section>
+
+    <div id="emptyMessage">
+      No movies match the selected filters. Try changing or resetting the filters.
+    </div>
+
+    <section class="charts">
+      <div class="chart-card large-card">
+        <div class="chart-header">
+          <div>
+            <h2>Average Movie Rating by Genre</h2>
+            <p>Compares the top genres by average rating.</p>
+          </div>
+        </div>
+        <svg id="barChart"></svg>
+      </div>
+
+      <div class="chart-card large-card">
+        <div class="chart-header">
+          <div>
+            <h2>Movie Rating vs Number of Raters</h2>
+            <p>Shows how audience size relates to movie rating.</p>
+          </div>
+        </div>
+        <svg id="scatterPlot"></svg>
+      </div>
+
+      <div class="chart-card full-width">
+        <div class="chart-header">
+          <div>
+            <h2>Average Rating by Release Year</h2>
+            <p>Shows rating trends across years in the filtered dataset.</p>
+          </div>
+        </div>
+        <svg id="yearChart"></svg>
+      </div>
+    </section>
+  </main>
+
+  <div id="tooltip"></div>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="script.js"></script>
+
+</body>
+
+</html>
